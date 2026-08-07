@@ -2,7 +2,7 @@
   "name": "better-markdown-tables",
   "displayName": "Better Markdown Tables",
   "description": "interactive editor for markdown tables",
-  "version": "0.0.10",
+  "version": "0.0.13",
   "publisher": "jurajstefanic",
   "icon": "assets/icons/icon.png",
   "repository": {
@@ -35,17 +35,17 @@
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
-    "compile": "./node_modules/.bin/tsc -p ./",
-    "watch": "./node_modules/.bin/tsc -watch -p ./",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
     "lint": "eslint src"
   },
   "devDependencies": {
+    "@types/node": "26.x",
     "@types/vscode": "^1.74.0",
-    "@types/node": "20.x",
-    "@typescript-eslint/eslint-plugin": "^8.28.0",
-    "@typescript-eslint/parser": "^8.28.0",
-    "eslint": "^9.23.0",
-    "typescript": "^5.8.2",
-    "@vscode/vsce": "^2.24.0"
+    "@typescript-eslint/eslint-plugin": "^8.65.0",
+    "@typescript-eslint/parser": "^8.65.0",
+    "@vscode/vsce": "^3.9.2",
+    "eslint": "^10.7.0",
+    "typescript": "^6.0.3"
   }
 }
