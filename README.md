@@ -2,15 +2,19 @@
 
 An interactive editor for Markdown tables. The extension handles all the tedious aspects of markdown table formatting, letting you focus on your content rather than syntax.
 
-- **Visual Table Editor**: Edit tables in a user-friendly interface
 - **Create New Tables**: Generate tables from scratch with customizable dimensions
+- **Visual Table Editor**: Edit tables in a user-friendly interface
 - **Row/Column Management**: Add, remove, and manipulate table structure
 - **Drag & Drop**: Reorder rows and columns with intuitive drag-and-drop
+- **Show duplicates**: Optional highlighting of duplicated cells in a column
+
+![Edit Markdown Table](assets/EditMarkdownTable.webp)
+
+- **CodeLens Integration**: Quick "Edit", "Sort (A-Z)", and "Sort (Z-A)" buttons appear above existing tables
 - **Smart Formatting**: Automatically formats tables with proper alignment
 - **Quick Sort**: Sort table rows alphabetically (A-Z or Z-A) with one click
-- **CodeLens Integration**: Quick "Edit", "Sort (A-Z)", and "Sort (Z-A)" buttons appear above existing tables
 
-<img src="./assets/screenshot.png" />
+![Code Lens](assets/screenshot.png)
 
 ## Usage
 

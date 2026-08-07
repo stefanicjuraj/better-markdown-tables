@@ -13,9 +13,12 @@
             font-family: var(--vscode-font-family);
             color: var(--vscode-foreground);
             background-color: var(--vscode-editor-background);
-            padding: 24px;
             margin: 0;
             line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
         }
 
         h2 {
@@ -28,15 +31,22 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            padding: 12px;
         }
 
         .controls-section {
-            margin-bottom: 24px;
+            padding-bottom: 8px;
+            flex-shrink: 0;
         }
 
         .row-controls {
             display: flex;
-            gap: 12px;
+            gap: 6px;
             flex-wrap: wrap;
         }
 
@@ -44,11 +54,11 @@
             background-color: var(--vscode-button-background);
             color: var(--vscode-button-foreground);
             border: none;
-            padding: 8px 12px;
-            border-radius: 5px;
+            padding: 4px 8px;
+            border-radius: 3px;
             cursor: pointer;
             font-family: inherit;
-            font-size: 14px;
+            font-size: 12px;
             font-weight: 500;
             transition: all 0.2s ease;
             min-width: auto;
@@ -61,16 +71,16 @@
         .word-wrap-toggle {
             display: flex;
             align-items: center;
-            gap: 8px;
-            margin-left: 16px;
-            padding: 8px 12px;
+            gap: 4px;
+            margin-left: 8px;
+            padding: 4px 8px;
             background-color: var(--vscode-input-background);
-            border-radius: 5px;
+            border-radius: 3px;
             border: 1px solid var(--vscode-input-border);
         }
 
         .word-wrap-toggle label {
-            font-size: 14px;
+            font-size: 12px;
             color: var(--vscode-foreground);
             cursor: pointer;
             user-select: none;
@@ -83,20 +93,22 @@
         }
 
         .table-section {
-            margin-bottom: 24px;
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            padding-bottom: 16px;
         }
 
         .table-container {
-            overflow-x: auto;
             border-radius: 8px;
             border: 1px solid var(--vscode-panel-border);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            width: fit-content;
+            min-width: 100%;
         }
 
         table {
             border-collapse: collapse;
-            width: 100%;
-            min-width: 500px;
             background-color: var(--vscode-editor-background);
             table-layout: auto;
         }
@@ -111,22 +123,30 @@
         }
 
         th {
-            padding: 12px 16px;
+            padding: 6px 10px;
             background-color: var(--vscode-editor-background);
             font-weight: 400;
             font-size: 14px;
             border-bottom: 1px solid var(--vscode-panel-border);
             height: auto;
-            min-width: 120px;
+            min-width: 80px;
             max-width: none;
         }
 
         td {
-            padding: 12px 16px;
+            padding: 6px 10px;
             background-color: var(--vscode-editor-background);
             transition: background-color 0.2s ease;
-            min-width: 120px;
+            min-width: 80px;
             max-width: none;
+        }
+
+        .word-wrap-enabled {
+            width: 100%;
+        }
+
+        .word-wrap-disabled {
+            width: max-content;
         }
 
         .word-wrap-enabled th,
@@ -139,7 +159,6 @@
         .word-wrap-disabled th,
         .word-wrap-disabled td {
             white-space: nowrap;
-            overflow: hidden;
         }
 
         tr.selected {
@@ -157,14 +176,13 @@
         }
 
         input, textarea {
-            width: 100%;
             background: transparent;
             border: none;
             color: var(--vscode-foreground);
             font-family: inherit;
             font-size: 14px;
-            padding: 4px;
-            border-radius: 3px;
+            padding: 2px;
+            border-radius: 2px;
             transition: all 0.2s ease;
             resize: none;
             overflow: hidden;
@@ -180,29 +198,29 @@
 
         .word-wrap-enabled input,
         .word-wrap-enabled textarea {
+            width: 100%;
             white-space: normal;
             word-break: break-word;
-            min-height: 20px;
+            min-height: 16px;
         }
 
         .word-wrap-disabled input,
         .word-wrap-disabled textarea {
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            field-sizing: content;
         }
 
         .drag-handle {
             position: absolute;
-            left: 4px;
+            left: 2px;
             top: 50%;
             transform: translateY(-50%);
             cursor: grab;
             color: var(--vscode-descriptionForeground);
-            font-size: 14px;
+            font-size: 12px;
             opacity: 0.5;
             user-select: none;
-            padding: 2px;
+            padding: 1px;
             border-radius: 2px;
             transition: all 0.2s ease;
         }
@@ -218,15 +236,15 @@
 
         .column-drag-handle {
             position: absolute;
-            top: 2px;
+            top: 1px;
             left: 50%;
             transform: translateX(-50%);
             cursor: grab;
             color: var(--vscode-descriptionForeground);
-            font-size: 12px;
+            font-size: 10px;
             opacity: 0.5;
             user-select: none;
-            padding: 2px;
+            padding: 1px;
             border-radius: 2px;
             transition: all 0.2s ease;
         }
@@ -260,23 +278,24 @@
 
         .actions-section {
             display: flex;
-            gap: 12px;
+            gap: 6px;
             justify-content: flex-end;
-            padding-top: 20px;
+            padding-top: 8px;
             border-top: 1px solid var(--vscode-panel-border);
+            flex-shrink: 0;
         }
 
         .actions-section button {
             background-color: var(--vscode-button-background);
             color: var(--vscode-button-foreground);
             border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
+            padding: 6px 14px;
+            border-radius: 3px;
             cursor: pointer;
             font-family: inherit;
-            font-size: 14px;
+            font-size: 12px;
             font-weight: 500;
-            min-width: 80px;
+            min-width: 60px;
             transition: all 0.2s ease;
         }
 
@@ -297,23 +316,55 @@
             position: relative;
             display: flex;
             align-items: center;
-            min-height: 24px;
+            min-height: 20px;
         }
 
         .selection-info {
-            margin-bottom: 12px;
-            font-size: 12px;
+            margin-bottom: 6px;
+            font-size: 11px;
             color: var(--vscode-descriptionForeground);
             font-style: italic;
         }
 
+        .dups-row th {
+            padding: 2px 4px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .dups-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 10px;
+            color: var(--vscode-descriptionForeground);
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .dups-label input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .dup-highlight {
+            color: var(--vscode-errorForeground) !important;
+        }
+
+        .dup-highlight input,
+        .dup-highlight textarea {
+            color: var(--vscode-errorForeground) !important;
+        }
+
         @media (max-width: 768px) {
-            body {
-                padding: 16px;
+            .container {
+                padding: 8px;
             }
 
             .row-controls {
-                gap: 6px;
+                gap: 4px;
             }
 
             .word-wrap-toggle {
@@ -321,16 +372,16 @@
             }
 
             .row-controls button {
-                padding: 8px 12px;
-                font-size: 14px;
+                padding: 4px 8px;
+                font-size: 12px;
             }
 
             th, td {
-                padding: 8px 12px;
+                padding: 4px 8px;
             }
 
             input, textarea {
-                font-size: 13px;
+                font-size: 12px;
             }
         }
     </style>
@@ -372,6 +423,20 @@
         let selectedRowIndex = -1;
         let selectedColumnIndex = -1;
         let wordWrapEnabled = true;
+        let dupsEnabled = [];
+        let dupsCount = [];
+
+        function stripForSorting(text) {
+            return text
+                .replace(/<[^>]+>/g, "")
+                .replace(/`([^`]*)`/g, "$1")
+                .replace(/\*\*([^*]+)\*\*/g, "$1")
+                .replace(/__([^_]+)__/g, "$1")
+                .replace(/\*([^*]+)\*/g, "$1")
+                .replace(/_([^_]+)_/g, "$1")
+                .replace(/~~([^~]+)~~/g, "$1")
+                .trim();
+        }
 
         function toggleWordWrap() {
             wordWrapEnabled = !wordWrapEnabled;
@@ -410,6 +475,7 @@
                         textarea.addEventListener('input', (e) => {
                             tableData[rowIndex][cellIndex] = e.target.value;
                             autoResizeTextarea(e.target);
+                            updateDupsHighlight(cellIndex);
                         });
 
                         textarea.addEventListener('focus', () => {
@@ -430,6 +496,7 @@
 
                     newInput.addEventListener('input', (e) => {
                         tableData[rowIndex][cellIndex] = e.target.value;
+                        updateDupsHighlight(cellIndex);
                     });
 
                     newInput.addEventListener('focus', () => {
@@ -444,6 +511,42 @@
         function autoResizeTextarea(textarea) {
             textarea.style.height = 'auto';
             textarea.style.height = Math.max(20, textarea.scrollHeight) + 'px';
+        }
+
+        function updateDupsHighlight(colIndex) {
+            const table = document.getElementById('editableTable');
+
+            const counts = {};
+            for (let ri = 1; ri < tableData.length; ri++) {
+                const v = stripForSorting((tableData[ri][colIndex] || '').trim().toLowerCase());
+                if (v !== '') counts[v] = (counts[v] || 0) + 1;
+            }
+            const dups = new Set();
+            Object.entries(counts).forEach(([v, c]) => { if (c > 1) dups.add(v); });
+            dupsCount[colIndex] = dups.size;
+
+            const dupsRow = table.querySelector('.dups-row');
+            if (dupsRow) {
+                const labels = dupsRow.querySelectorAll('.dups-label');
+                if (labels[colIndex]) {
+                    const txt = labels[colIndex].childNodes[1];
+                    txt.textContent = dupsEnabled[colIndex] ? ` Dups (${dupsCount[colIndex]})` : ' Dups';
+                }
+            }
+
+            const rows = table.querySelectorAll('tr:not(.dups-row)');
+            rows.forEach(tr => {
+                const ri = parseInt(tr.dataset.rowIndex);
+                if (isNaN(ri) || ri === 0) return;
+                const cell = tr.querySelector(`[data-column-index="${colIndex}"]`);
+                if (!cell) return;
+                const v = stripForSorting((tableData[ri][colIndex] || '').trim().toLowerCase());
+                if (dupsEnabled[colIndex] && v !== '' && dups.has(v)) {
+                    cell.classList.add('dup-highlight');
+                } else {
+                    cell.classList.remove('dup-highlight');
+                }
+            });
         }
 
         function clearSelection() {
@@ -530,33 +633,83 @@
                 tableData = [['Header 1', 'Header 2'], ['Cell 1', 'Cell 2']];
             }
 
+            const numCols = Math.max(...tableData.map(r => r.length));
+            while (dupsEnabled.length < numCols) dupsEnabled.push(false);
+            while (dupsCount.length < numCols) dupsCount.push(0);
+
+            const dupsTr = document.createElement('tr');
+            dupsTr.className = 'dups-row';
+            for (let ci = 0; ci < numCols; ci++) {
+                const dupsTh = document.createElement('th');
+                const label = document.createElement('label');
+                label.className = 'dups-label';
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = dupsEnabled[ci];
+                const txt = document.createTextNode(dupsEnabled[ci] ? ` Dups (${dupsCount[ci]})` : ' Dups');
+                cb.addEventListener('change', () => {
+                    dupsEnabled[ci] = cb.checked;
+                    renderTable();
+                });
+                label.appendChild(cb);
+                label.appendChild(txt);
+                dupsTh.appendChild(label);
+                dupsTr.appendChild(dupsTh);
+            }
+            table.appendChild(dupsTr);
+
+            const colValues = [];
+            for (let ci = 0; ci < numCols; ci++) {
+                const vals = [];
+                for (let ri = 1; ri < tableData.length; ri++) {
+                    vals.push(stripForSorting((tableData[ri][ci] || '').trim().toLowerCase()));
+                }
+                const counts = {};
+                vals.forEach(v => { if (v !== '') counts[v] = (counts[v] || 0) + 1; });
+                const dups = new Set();
+                Object.entries(counts).forEach(([v, c]) => { if (c > 1) dups.add(v); });
+                colValues.push({ counts, dups });
+                dupsCount[ci] = dups.size;
+            }
+
+            if (dupsTr.children.length > 0) {
+                const dupsLabels = dupsTr.querySelectorAll('.dups-label');
+                dupsLabels.forEach((label, ci) => {
+                    const cb = label.querySelector('input');
+                    const txt = label.childNodes[1];
+                    txt.textContent = dupsEnabled[ci] ? ` Dups (${dupsCount[ci]})` : ' Dups';
+                });
+            }
+
             tableData.forEach((row, rowIndex) => {
                 const tr = document.createElement('tr');
-                tr.draggable = true;
+                tr.draggable = rowIndex > 0;
                 tr.dataset.rowIndex = rowIndex;
 
-                tr.addEventListener('dragstart', (e) => {
-                    draggedRowIndex = rowIndex;
-                    tr.classList.add('dragging');
-                    e.dataTransfer.effectAllowed = 'move';
-                });
+                if (rowIndex > 0) {
+                    tr.addEventListener('dragstart', (e) => {
+                        draggedRowIndex = rowIndex;
+                        tr.classList.add('dragging');
+                        e.dataTransfer.effectAllowed = 'move';
+                    });
 
-                tr.addEventListener('dragend', (e) => {
-                    tr.classList.remove('dragging');
-                    draggedRowIndex = -1;
-                });
+                    tr.addEventListener('dragend', (e) => {
+                        tr.classList.remove('dragging');
+                        draggedRowIndex = -1;
+                    });
 
-                tr.addEventListener('dragover', (e) => {
-                    e.preventDefault();
-                    e.dataTransfer.dropEffect = 'move';
-                });
+                    tr.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        e.dataTransfer.dropEffect = 'move';
+                    });
 
-                tr.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    if (draggedRowIndex !== -1 && draggedRowIndex !== rowIndex) {
-                        moveRow(draggedRowIndex, rowIndex);
-                    }
-                });
+                    tr.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        if (draggedRowIndex !== -1 && draggedRowIndex !== rowIndex) {
+                            moveRow(draggedRowIndex, rowIndex);
+                        }
+                    });
+                }
 
                 row.forEach((cell, cellIndex) => {
                     const cellElement = rowIndex === 0 ? document.createElement('th') : document.createElement('td');
@@ -620,7 +773,14 @@
                         cellElement.appendChild(rowDragHandle);
                     }
 
-                    const shouldUseTextarea = wordWrapEnabled && (cell.length > 50 || cell.includes('\\n'));
+                    if (rowIndex > 0 && dupsEnabled[cellIndex]) {
+                        const val = stripForSorting((cell || '').trim().toLowerCase());
+                        if (val !== '' && colValues[cellIndex].dups.has(val)) {
+                            cellElement.classList.add('dup-highlight');
+                        }
+                    }
+
+                    const shouldUseTextarea = wordWrapEnabled && (cell.length > 50 || cell.includes('\n'));
                     const inputElement = shouldUseTextarea ? document.createElement('textarea') : document.createElement('input');
 
                     if (!shouldUseTextarea) {
@@ -637,6 +797,7 @@
                         if (shouldUseTextarea) {
                             autoResizeTextarea(e.target);
                         }
+                        updateDupsHighlight(cellIndex);
                     });
 
                     inputElement.addEventListener('focus', () => {
@@ -699,6 +860,8 @@
             } else {
                 tableData.forEach(row => row.push(''));
             }
+            dupsEnabled.push(false);
+            dupsCount.push(0);
             renderTable();
         }
 
@@ -713,6 +876,8 @@
         function removeLastColumn() {
             if (tableData.length > 0 && tableData[0].length > 1) {
                 tableData.forEach(row => row.pop());
+                dupsEnabled.pop();
+                dupsCount.pop();
                 clearSelection();
                 renderTable();
             }
